@@ -1,10 +1,19 @@
 # DIIDS
 
+[![CI](https://github.com/venfriti/didds/actions/workflows/ci.yml/badge.svg)](https://github.com/venfriti/didds/actions/workflows/ci.yml)
+
 DIIDS is a premium underwear brand for people who value confidence, comfort, and style every day. The storefront targets Nigeria and the wider African market, with pricing in NGN and payments handled by Paystack.
 
 This repository is the DIIDS e-commerce platform, built on [Bagisto](https://bagisto.com/) 2.4.x (Laravel 12 + Vue 3). It's a customized, branded fork of Bagisto's storefront and admin panel — not the stock Bagisto demo.
 
-For local setup, see **[SETUP.md](SETUP.md)**.
+For local setup, see **[SETUP.md](SETUP.md)** and **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**.
+
+## Architecture Highlights
+
+- **Modular package topology:** ~40 Laravel packages under `packages/Webkul/` wired via PSR-4 autoloading and `config/concord.php`.
+- **Multi-currency payment verification:** Paystack checkout enforces server-initialized charge currency across every verification path, paired with nightly mixed-currency anomaly detection.
+- **Automated fulfillment:** DHL collection booking with public-holiday date rollover, checkout delivery estimates, and store-pickup shipping alongside database-backed queue processing.
+- **Deterministic baseline seeding:** Theme blocks and CMS copy live in the database and are bootstrapped reproducibly via `DiidsBaselineSeeder` from `database/seeders/diids/*.json`.
 
 ## Stack
 
