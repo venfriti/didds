@@ -15,6 +15,14 @@ For local setup, see **[SETUP.md](SETUP.md)** and **[docs/DEVELOPMENT.md](docs/D
 - **Automated fulfillment:** DHL collection booking with public-holiday date rollover, checkout delivery estimates, and store-pickup shipping alongside database-backed queue processing.
 - **Deterministic baseline seeding:** Theme blocks and CMS copy live in the database and are bootstrapped reproducibly via `DiidsBaselineSeeder` from `database/seeders/diids/*.json`.
 
+## Selected Merged PRs
+
+**PR:** [`venfriti/didds#1`](https://github.com/venfriti/didds/pull/1) — Add PHP 8.3 + MySQL 8.0 Pest CI workflow for modular e-commerce backend
+- **Root Cause:** Despite shipping `phpunit.xml`, `composer.lock`, and Pest 3 suites across ~40 `packages/Webkul/` packages, the repository lacked automated merge gates validating Composer integrity, PHP syntax, clean migrations/baseline seeding (`DiidsBaselineSeeder`), and Paystack/Core/DataGrid unit suites.
+- **Integration Point:** Provisioned a live `mysql:8.0` service container in `.github/workflows/ci.yml` rather than mocking with SQLite, matching Bagisto's MySQL-specific migrations (`ext-pdo_mysql`) and `Tests\TestCase` (`DatabaseTransactions`) harness.
+- **Blast Radius:** Zero edits to application PHP, Vue, Blade, or migration code; workflow executes with `contents: read` against an ephemeral MySQL database and isolated `.env`.
+- **Verification:** Passes `composer validate`, PHP syntax lint (`php -l`), `php artisan migrate --force && php artisan db:seed --force`, and Pest unit suites (`Paystack`, `Core`, `DataGrid`) in GitHub Actions (enforced via `main` branch protection).
+
 ## Stack
 
 - **Platform:** Bagisto (Laravel 12, PHP 8.3+), chosen over a headless Medusa + Next.js build for the complete admin panel, storefront, and variant system it ships out of the box.
